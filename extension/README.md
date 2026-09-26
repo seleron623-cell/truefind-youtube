@@ -20,8 +20,10 @@ It shows only the videos that really match, with evidence such as *"band on stag
 
 ## Using it
 
-- **From YouTube:** type in YouTube's search bar and click the **🎯 TrueFind** button next to it.
-- **From the toolbar:** click the TrueFind icon.
+- **From YouTube:** type in YouTube's search bar and click the **🎯 TrueFind** button next to it. TrueFind
+  opens in a side panel beside the video page, with your text already filled in.
+- **From the toolbar:** click the TrueFind icon (also opens the side panel). "Open in a tab" gives a
+  full-width view. Browsers without a side panel open a tab automatically.
 - **Filters:** upload date, length, and whether to include Shorts.
 - **Not quite right?** Use **＋ More like this** or **✕ Not this** on any result, or type what to
   change in the "Not quite?" box. It searches again using your feedback, and reuses what it already
@@ -71,7 +73,7 @@ A search takes about 1 minute (a bit longer the first time, while the models dow
 | File | What it does |
 |---|---|
 | `app.html/css/js` | The search page and the steps it runs in order |
-| `content.js/css`, `background.js` | The button on youtube.com and opening the page |
+| `content.js/css`, `background.js` | The button on youtube.com, and opening the side panel (or a tab as a fallback) |
 | `lib/youtube.js` | YouTube search (pages, Shorts), autocomplete, descriptions, frames, comments, captions, health checks |
 | `lib/intent.js` | Offline understanding: what you want, what to avoid, which searches to run |
 | `lib/gemini.js` | Smart mode: understanding, shortlisting and judging with your free Gemini key |

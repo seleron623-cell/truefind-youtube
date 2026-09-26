@@ -23,8 +23,9 @@ captions, and shows only the ones that really match, with evidence like *"band o
 4. Click **Load unpacked** and choose the **`extension`** folder inside the unzipped files.
 5. Click the puzzle-piece icon in the toolbar and pin **TrueFind**.
 
-Then either click the TrueFind icon, or search on YouTube and click the **🎯 TrueFind** button next to
-YouTube's search bar.
+Then either click the TrueFind icon (it opens in a side panel next to the page you're on), or search on
+YouTube and click the **🎯 TrueFind** button next to YouTube's search bar. Browsers without a side panel
+get a normal tab instead.
 
 The first search downloads two small AI models (about 175 MB, once). After that it's about a minute
 per search.

@@ -132,3 +132,12 @@ button.link { background: none; color: var(--accent); padding: 0; border-radius:
 .chip button { background: none; color: inherit; padding: 0 0 0 6px; font-size: 13px; }
 #refine { margin-top: 8px; }
 #refine .chips { margin-bottom: 8px; }
+#fullTab { margin-left: 8px; font-size: 12px; white-space: nowrap; }
+/* The side panel is narrow; keep everything comfortable at that width. */
+@media (max-width: 720px) {
+  main { padding: 16px 12px 40px; }
+  h1 { font-size: 22px; }
+  .grid { grid-template-columns: 1fr; }
+  .row { gap: 8px; }
+  .mode { flex-basis: 100%; order: 3; }
+}

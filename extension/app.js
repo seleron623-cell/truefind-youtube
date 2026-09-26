@@ -65,12 +65,33 @@ async function init() {
   await loadFilters();
   showHistory();
 
-  // Opened from the button on youtube.com: ?q=<what was in YouTube's search box>
-  const q = new URLSearchParams(location.search).get('q');
+  // Opened from the button on youtube.com. In the side panel the text arrives through storage;
+  // in a tab (fallback) it arrives as ?q=.
+  startFrom(new URLSearchParams(location.search).get('q'));
+  takePendingQuery();
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.pendingQuery?.newValue) takePendingQuery();
+  });
+}
+
+function startFrom(q) {
   if (q) {
     $('need').value = q;
     newSearch(q);
+  } else {
+    $('need').focus();
   }
+}
+
+async function takePendingQuery() {
+  const pending = await load('pendingQuery', null);
+  if (!pending || Date.now() - pending.t > 15000) return; // ignore stale ones
+  try {
+    await chrome.storage.local.remove('pendingQuery');
+  } catch {
+    // fine
+  }
+  startFrom(pending.q);
 }
 
 // ---------- settings, filters, history ----------
