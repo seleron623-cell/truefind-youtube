@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrueFind</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>TrueFind</h1>
+      <p class="tagline">Describe the video you have in mind, however you'd say it to a friend. Typos and Hinglish are fine.</p>
+    </header>
+
+    <form id="form">
+      <textarea id="need" rows="3" placeholder="e.g. that performance of dastaan e om shanti om by some college band, recorded live, not the movie clip" required></textarea>
+      <div class="filters">
+        <label>Uploaded
+          <select id="fDate">
+            <option value="any">any time</option>
+            <option value="1">past year</option>
+            <option value="3">past 3 years</option>
+            <option value="5">past 5 years</option>
+            <option value="old5">older than 5 years</option>
+          </select>
+        </label>
+        <label>Length
+          <select id="fLength">
+            <option value="any">any</option>
+            <option value="short">under 4 min</option>
+            <option value="mid">4 – 20 min</option>
+            <option value="long">over 20 min</option>
+          </select>
+        </label>
+        <label>Shorts
+          <select id="fShorts">
+            <option value="include">include</option>
+            <option value="exclude">exclude</option>
+            <option value="only">only Shorts</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="toggle" title="Takes frames from inside each video and checks what they actually show">
+          <input type="checkbox" id="lookInside" checked>
+          <span>Look inside videos</span>
+        </label>
+        <span id="mode" class="mode"></span>
+        <button type="submit" id="go">Find videos</button>
+      </div>
+    </form>
+
+    <details id="settings" class="settings">
+      <summary>Smart mode (free Gemini key)</summary>
+      <div class="settings-body">
+        <p>
+          Without a key, TrueFind understands you <b>offline</b> with small on-device models.
+          With a free Google Gemini key it understands you much better: it works out the exact video you mean,
+          even when you describe it vaguely, and watches the frames of every top result.
+        </p>
+        <ol>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> and sign in with Google.</li>
+          <li>Click <b>Create API key</b> and copy it. <b>No card is needed</b>, so it can't charge you anything.</li>
+          <li>Paste it here and click Save.</li>
+        </ol>
+        <div class="key-row">
+          <input id="key" type="password" placeholder="Paste your Gemini API key" autocomplete="off" spellcheck="false">
+          <button type="button" id="saveKey">Save</button>
+          <button type="button" id="removeKey" class="secondary">Remove</button>
+        </div>
+        <p id="keyStatus" class="muted"></p>
+        <p class="muted">The key is stored only in this browser. Your request and the candidate videos' titles, descriptions and frames are sent to Google to be understood.</p>
+      </div>
+    </details>
+
+    <details id="history" class="settings" hidden>
+      <summary>Recent searches</summary>
+      <div class="settings-body">
+        <ul id="historyList" class="history"></ul>
+        <button type="button" id="clearHistory" class="secondary">Clear history</button>
+      </div>
+    </details>
+
+    <p id="status" class="status" hidden></p>
+    <ul id="problems" class="problems" hidden></ul>
+
+    <section id="understood" hidden>
+      <h2>Understood as</h2>
+      <p id="wantLine" class="want" hidden></p>
+      <div id="chips" class="chips"></div>
+    </section>
+
+    <section id="refine" hidden>
+      <h2>Not quite?</h2>
+      <div id="refineChips" class="chips"></div>
+      <form id="refineForm" class="key-row">
+        <input id="refineText" placeholder='Tell me what is wrong or what to change, e.g. "these are solo singers, I want a full band"' autocomplete="off">
+        <button type="submit" id="refineGo">Refine</button>
+      </form>
+    </section>
+
+    <section id="best" hidden>
+      <h2>Best matches</h2>
+      <div class="grid"></div>
+    </section>
+
+    <details id="maybe" hidden>
+      <summary>Maybe <span class="count"></span></summary>
+      <div class="grid"></div>
+    </details>
+
+    <p id="hiddenNote" class="muted" hidden></p>
+    <p id="reportRow" class="muted" hidden>
+      <button type="button" id="copyReport" class="link">Copy a report of this search</button>
+      <span id="reportState"></span>
+    </p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
